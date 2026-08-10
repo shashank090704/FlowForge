@@ -1,0 +1,42 @@
+- name: triggerWorkflowRun
+  definition:
+    kind: synchronous
+    handler: "{{NHOST_FUNCTIONS_URL}}/triggerWorkflowRun"
+    timeout: 300
+    request_transform:
+      method: POST
+      body:
+        action: "{{$body.action}}"
+        input: "{{$body.input}}"
+        session_variables: "{{$body.session_variables}}"
+    response_transform: {}
+  permissions:
+    - role: owner
+    - role: editor
+  comment: Triggers a workflow run — verifies org membership and quota in handler
+  output_type: TriggerWorkflowRunOutput
+  arguments:
+    - name: workflow_id
+      type: uuid!
+    - name: input_data
+      type: jsonb
+
+- name: approveStep
+  definition:
+    kind: synchronous
+    handler: "{{NHOST_FUNCTIONS_URL}}/approveStep"
+    timeout: 300
+    request_transform:
+      method: POST
+      body:
+        action: "{{$body.action}}"
+        input: "{{$body.input}}"
+        session_variables: "{{$body.session_variables}}"
+  permissions:
+    - role: owner
+    - role: editor
+  comment: Approves a paused approval_gate step — checks role in handler before resuming
+  output_type: ApproveStepOutput
+  arguments:
+    - name: step_run_id
+      type: uuid!
