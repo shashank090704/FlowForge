@@ -1,0 +1,22 @@
+{
+  "name": "nhost-functions",
+  "version": "1.0.0",
+  "description": "nhost serverless functions for AI Workflow Builder",
+  "private": true,
+  "scripts": {
+    "dev": "nhost dev",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "@nhost/nhost-js": "^3.1.0",
+    "graphql": "^16.9.0",
+    "graphql-request": "^7.1.0",
+    "resend": "^4.0.0",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

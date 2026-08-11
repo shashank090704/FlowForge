@@ -1,0 +1,29 @@
+- name: notify_step_handler
+  definition:
+    enable_manual: false
+    insert:
+      columns: "*"
+  retry_conf:
+    interval_sec: 10
+    num_retries: 3
+    timeout_sec: 60
+  webhook: "{{NHOST_FUNCTIONS_URL}}/notifyHandler"
+  headers:
+    - name: x-event-secret
+      value_from_env: HASURA_EVENT_SECRET
+  comment: Fires when a notify step_run is set to running
+
+- name: db_event_workflow_trigger
+  definition:
+    enable_manual: true
+    insert:
+      columns: "*"
+  retry_conf:
+    interval_sec: 10
+    num_retries: 3
+    timeout_sec: 60
+  webhook: "{{NHOST_FUNCTIONS_URL}}/dbEventTrigger"
+  headers:
+    - name: x-event-secret
+      value_from_env: HASURA_EVENT_SECRET
+  comment: Fires when a row is inserted into watched_events table

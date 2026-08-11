@@ -1,0 +1,30 @@
+version: config@v1
+
+hasura:
+  version: v2.40.0
+  adminSecret:
+    secretKeyRef:
+      name: hasura-admin-secret
+      key: secret
+  jwtSecrets:
+    - type: HS256
+      key:
+        secretKeyRef:
+          name: jwt-secret
+          key: secret
+  settings:
+    corsDomain:
+      - "*"
+
+auth:
+  version: 0.32.1
+  resources:
+    compute:
+      cpu: 250
+      memory: 256
+  signUp:
+    enabled: true
+
+functions:
+  node:
+    version: 20

@@ -1,0 +1,14 @@
+- name: scheduled_workflow_runner
+  webhook: "{{NHOST_FUNCTIONS_URL}}/scheduledTrigger"
+  schedule: "*/5 * * * *"
+  include_in_metadata: true
+  payload:
+    trigger_type: scheduled
+  retry_conf:
+    num_retries: 3
+    timeout_seconds: 60
+    retry_interval_seconds: 10
+  headers:
+    - name: x-event-secret
+      value_from_env: HASURA_EVENT_SECRET
+  comment: Runs every 5 minutes — checks for scheduled workflow triggers and fires them
