@@ -1,0 +1,11 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": ".next",
+  "framework": "nextjs",
+  "installCommand": "npm install --legacy-peer-deps",
+  "env": {
+    "NEXT_PUBLIC_NHOST_SUBDOMAIN": "@nhost_subdomain",
+    "NEXT_PUBLIC_NHOST_REGION": "@nhost_region",
+    "NEXT_PUBLIC_NHOST_FUNCTIONS_URL": "@nhost_functions_url"
+  }
+}
